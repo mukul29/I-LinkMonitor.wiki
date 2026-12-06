@@ -4,11 +4,11 @@
 
 | Module Name | Tech Stack | Primary Responsibility |
 | :--- | :--- | :--- |
-| `workload-generator` | Java 21, JCommander | Converts raw CSV rows into deterministic insert (`op=i`) and delete (`op=d`) operation streams using a seedable random generator. |
-| `kafka-producer` | Java 21, Kafka Client 3.8 | Reads workload batches, registers catalog metadata with Master, cancels intra-batch insert/delete pairs, and publishes protobuf deltas. |
-| `kafka-consumer` | Java 21, RocksDB 9.11, gRPC | Maintains partition-bound RocksDB state stores, tracks offsets atomically in write batches, and streams incremental summaries to Master. |
-| `kafka-master` | Java 21, gRPC Server | Maintains global candidate set, aggregates partition violation/shared counts, and computes dependency verdicts. |
-| `frontend` | React 19, TypeScript, Bun Proxy | Polls Master via HTTP-to-gRPC proxy once per second to visualize valid UCCs, FD matrices, and IND subsets. |
+| **workload-generator** | Java 21, JCommander | Converts raw CSV rows into deterministic insert ($op=i$) and delete ($op=d$) operation streams using a seedable random generator. |
+| **kafka-producer** | Java 21, Kafka Client 3.8 | Reads workload batches, registers catalog metadata with Master, cancels intra-batch insert/delete pairs, and publishes protobuf deltas. |
+| **kafka-consumer** | Java 21, RocksDB 9.11, gRPC | Maintains partition-bound RocksDB state stores, tracks offsets atomically in write batches, and streams incremental summaries to Master. |
+| **kafka-master** | Java 21, gRPC Server | Maintains global candidate set, aggregates partition violation/shared counts, and computes dependency verdicts. |
+| **frontend** | React 19, TypeScript, Bun Proxy | Polls Master via HTTP-to-gRPC proxy once per second to visualize valid UCCs, FD matrices, and IND subsets. |
 
 ---
 
@@ -58,13 +58,16 @@ $$\operatorname{UCC}(A) \iff \forall v,\ \operatorname{frequency}_A(v) \le 1$$
 
 Each consumer worker tracks value frequencies in RocksDB (`COUNT: file_id:column_id:value`). A UCC violation is defined as a distinct value having $\text{frequency} > 1$.
 
-[Frequency = 0] ──Insert──> [Frequency = 1] ──Insert──> [Frequency = 2] (Violation +1)
-▲                          │                           │
-│                          │                           │
-Delete                     Delete                      Insert
-│                          │                           │
-│                          ▼                           ▼
-[Frequency = 0] <──Delete── [Frequency = 1] (Violation -1) <─── [Frequency = 3+]
+```mermaid
+flowchart LR
+    F0["Frequency = 0"] -->|Insert| F1["Frequency = 1"]
+    F1 -->|Insert| F2["Frequency = 2 (Violation +1)"]
+    F2 -->|Insert| F3["Frequency = 3+"]
+    F3 -->|Delete| F1_v["Frequency = 1 (Violation -1)"]
+    F1_v -->|Delete| F0_v["Frequency = 0"]
+    F1 -->|Delete| F1_v
+    F0_v -->|Delete| F0
+```
 
 ### Boundary Rules
 * **$1 \rightarrow 2$ Transition:** Violation counter for column $A$ increases by $+1$.
@@ -73,10 +76,10 @@ Delete                     Delete                      Insert
 
 ---
 
-## Master Aggregation Formula
+### Master Aggregation Formula
 
 The Master aggregates partition-local violation totals:
 
-$$\operatorname{GlobalViolations}(A) = \sum_{p=0}^{P-1} \operatorname{PartitionViolations}_p(A)$$
+$$\text{GlobalViolations}(A) = \sum_{p=0}^{P-1} \text{PartitionViolations}_p(A)$$
 
-$$\operatorname{UCC}(A) \text{ is Valid} \iff \operatorname{GlobalViolations}(A) = 0$$
+$$\text{UCC}(A) \text{ is Valid} \iff \text{GlobalViolations}(A) = 0$$
