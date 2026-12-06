@@ -11,23 +11,19 @@ $$\operatorname{UCC}(A) \iff \forall v,\ \operatorname{frequency}_A(v) \le 1$$
 
 Each consumer worker tracks value frequencies in RocksDB (`COUNT: file_id:column_id:value`). A UCC violation is defined as a distinct value having $\text{frequency} > 1$.
 
-flowchart TD
-    subgraph Top ["Insert Flow"]
-        direction LR
-        F0_top["Frequency = 0"] -->|Insert| F1_top["Frequency = 1"]
-        F1_top -->|Insert| F2_top["Frequency = 2 (Violation +1)"]
-    end
+flowchart LR
+    F0["Frequency = 0"]
+    F1["Frequency = 1"]
+    F2["Frequency = 2<br/>(Violation +1)"]
+    F3["Frequency = 3+"]
+    F1_v["Frequency = 1<br/>(Violation -1)"]
 
-    subgraph Bottom ["Delete & Higher Frequencies"]
-        direction RL
-        F3_bot["Frequency = 3+"] --> F1_bot["Frequency = 1 (Violation -1)"]
-        F1_bot -->|Delete| F0_bot["Frequency = 0"]
-    end
-
-    %% Vertical connections matching the diagram
-    F0_bot -->|Delete| F0_top
-    F1_top -->|Delete| F0_bot
-    F2_top -->|Insert| F1_bot
+    F0 -->|Insert| F1
+    F1 -->|Insert| F2
+    F2 -->|Insert| F3
+    F3 --> F1_v
+    F1_v -->|Delete| F0
+    F1 -->|Delete| F0
 
 ### Boundary Rules
 * **$1 \rightarrow 2$ Transition:** Violation counter for column $A$ increases by $+1$.
