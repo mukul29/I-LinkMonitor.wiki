@@ -44,9 +44,10 @@ flowchart TD
 # 2. Unary Unique Column Constraint (UCC) Discovery
 
 ## Formal Definition
-A column $A$ satisfies a Unary Unique Column Constraint $\operatorname{UCC}(A)$ if and only if no distinct value occurs more than once:
 
-$$\operatorname{UCC}(A) \iff \forall v,\ \operatorname{frequency}_A(v) \le 1$$
+A column $A$ satisfies a Unary Unique Column Constraint $\text{UCC}(A)$ if and only if no distinct value occurs more than once:
+
+$$\text{UCC}(A) \iff \forall v,\ \text{frequency}_A(v) \le 1$$
 
 ---
 
