@@ -1,8 +1,8 @@
 # I-LinkMonitor: Incremental & Distributed Dependency Discovery
 
-**Authors:** [Your Name / Team Members]  
-**Institution/Course:** [Course Name / University]  
-**Repository:** [Link to Code Base]
+**Authors:** Mukul Joshi, Nihal Satish, Yash Gupta, Sayyam Sancheti
+**Institution/Course:** Informatik/Phillips Universitat Marburg 
+**Repository:** 
 
 ---
 
