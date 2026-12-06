@@ -20,8 +20,12 @@ flowchart LR
     F3 -->|Delete| F1_v["Frequency = 1 (Violation -1)"]
     F1_v -->|Delete| F0_v["Frequency = 0"]
     F1 -->|Delete| F0_v
+```
 
-### Boundary Rules
+---
+
+## Boundary Rules
+
 * **$1 \rightarrow 2$ Transition:** Violation counter for column $A$ increases by $+1$.
 * **$2 \rightarrow 1$ or $2 \rightarrow 0$ Transition:** Violation counter for column $A$ decreases by $-1$.
 * **$3 \rightarrow 4$ or higher:** No change to violation count (the value was already violating uniqueness).
@@ -32,4 +36,6 @@ flowchart LR
 
 The Master aggregates partition-local violation totals:
 
-$$\text{GlobalViolations}(A) = \sum_{p=0}^{P-1} \text{PartitionViolations}_p(A)$$$$\text{UCC}(A) \text{ is Valid} \iff \text{GlobalViolations}(A) = 0$$
+$$\text{GlobalViolations}(A) = \sum_{p=0}^{P-1} \text{PartitionViolations}_p(A)$$
+
+$$\text{UCC}(A) \text{ is Valid} \iff \text{GlobalViolations}(A) = 0$$
