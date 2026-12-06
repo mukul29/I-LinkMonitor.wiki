@@ -29,21 +29,17 @@ Kafka events are routed based on semantic key invariants to guarantee single-par
 ---
 
 ## Storage & Communication Layer
-                    [Consumer Partition Worker]
-                    ┌─────────────────────────┐
-                    │  Kafka Poll (Batch)     │
-                    │            │            │
-                    │            ▼            │
-                    │  In-Memory WriteContext │
-                    │            │            │
-                    │            ▼            │
-                    │  Atomic RocksDB Write   │
-                    │  (State + Kafka Offset) │
-                    └────────────┬────────────┘
-                                 │ Incremental gRPC Summary
-                                 ▼
-                      [Kafka Master Node]
-                   (Synchronized State Map)
+
+```mermaid
+flowchart TD
+    subgraph Worker ["Consumer Partition Worker"]
+        direction TD
+        KP["Kafka Poll (Batch)"] --> WC["In-Memory WriteContext"]
+        WC --> RW["Atomic RocksDB Write<br/>(State + Kafka Offset)"]
+    end
+
+    RW -->|Incremental gRPC Summary| Master["Kafka Master Node<br/>(Synchronized State Map)"]
+```
 
 # 2. Unary Unique Column Constraint (UCC) Discovery
 
