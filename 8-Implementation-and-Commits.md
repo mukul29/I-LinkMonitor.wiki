@@ -1,6 +1,6 @@
-# 6. Implementation & Commit History
+# 8. Implementation & Commit History
 
-## 6.1 75-Commit Chronological Phases
+## 8.1 75-Commit Chronological Phases
 
 | Phase | Commit Range | Major Engineering Deliverables |
 | :--- | :--- | :--- |
@@ -13,7 +13,7 @@
 
 ---
 
-## 6.2 Codebase Class Inventory
+## 8.2 Codebase Class Inventory
 
 The system contains **59 Java source classes**:
 * **Master (12 classes):** `MasterNode`, `PartitionSummaryServiceImpl`, `CatalogServiceImpl`, `Catalog`, `PartitionState`, `FdRef`, `IndPairRef`.
