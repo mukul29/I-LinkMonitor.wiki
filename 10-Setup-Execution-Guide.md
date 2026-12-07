@@ -1,4 +1,4 @@
-# 8. Setup, Reproduction & Execution Guide
+# 10. Setup, Reproduction & Execution Guide
 
 ## 8.1 Prerequisites
 * **Java Development Kit:** JDK 21+
@@ -8,7 +8,7 @@
 
 ---
 
-## 8.2 Execution Guide
+## 10.2 Execution Guide
 
 ### 1. Start Infrastructure
 Start Kafka broker in KRaft mode:
