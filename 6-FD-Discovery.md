@@ -1,6 +1,6 @@
-# 4. Unary Functional Dependency (FD) Engine
+# 6. Unary Functional Dependency (FD) Engine
 
-## 4.1 Hierarchical Key Space for $O(1)$ Updates
+## 6.1 Hierarchical Key Space for $O(1)$ Updates
 
 To evaluate $A \rightarrow B$ without scanning historical rows, `FdsHandler.java` maintains three nested state levels:
 
@@ -13,7 +13,7 @@ To evaluate $A \rightarrow B$ without scanning historical rows, `FdsHandler.java
 
 ---
 
-## 4.2 State Transition Mechanics
+## 6.2 State Transition Mechanics
 
 ```mermaid
 flowchart TD
@@ -35,7 +35,7 @@ An incoming record updates **one pair count**. Only when a pair count crosses $0
 
 ---
 
-## 4.3 Master Global Aggregation
+## 6.3 Master Global Aggregation
 
 $$\text{GlobalFDViolations}(A \rightarrow B) = \sum_{p=0}^{P-1} \text{ViolatingLHS}_p(A \rightarrow B)$$
 
