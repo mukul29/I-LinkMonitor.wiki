@@ -1,6 +1,6 @@
-# 7. Experimental Evaluation Setup & Empirical Results
+# 9. Experimental Evaluation Setup & Empirical Results
 
-## 7.1 Evaluation Overview & Methodology
+## 9.1 Evaluation Overview & Methodology
 
 The objective of this experimental evaluation is to measure ingestion throughput, state-processing latency, partition load distribution, and total convergence time of **I-LinkMonitor** under high-volume streaming workloads.
 
@@ -8,7 +8,7 @@ The system was evaluated using a **14-partition worker architecture** (`worker-0
 
 ---
 
-## 7.2 System Benchmark Summary
+## 9.2 System Benchmark Summary
 
 | Metric Category | Observed Measurement | Academic Significance |
 | :--- | :--- | :--- |
@@ -22,7 +22,7 @@ The system was evaluated using a **14-partition worker architecture** (`worker-0
 
 ---
 
-## 7.3 Partition Worker Distribution Breakdown
+## 9.3 Partition Worker Distribution Breakdown
 
 The workload was distributed across 14 dedicated Kafka consumer partition workers. Each worker maintained its own embedded RocksDB instance and processed records independently.
 
@@ -69,7 +69,7 @@ barChart
 
 ---
 
-## 7.4 In-Depth Performance Analysis
+## 9.4 In-Depth Performance Analysis
 
 ### 1. Dual-Audience Analysis
 
