@@ -1,6 +1,6 @@
-# 3. Unary Unique Column Constraint (UCC) Engine
+# 5. Unary Unique Column Constraint (UCC) Engine
 
-## 3.1 Intra-Batch Cancellation in the Producer
+## 5.1 Intra-Batch Cancellation in the Producer
 
 When processing a batch of operations, `Producer.java` cancels matching inserts and deletes occurring within the same batch window:
 
@@ -10,7 +10,7 @@ If the net delta is $0$, the record is suppressed before sending to Kafka. This 
 
 ---
 
-## 3.2 RocksDB Key-Space Layout
+## 5.2 RocksDB Key-Space Layout
 
 Consumer workers store state using structured byte prefixes:
 
@@ -24,7 +24,7 @@ Consumer workers store state using structured byte prefixes:
 
 ---
 
-## 3.3 Frequency Boundary State Machine ($1 \leftrightarrow 2$)
+## 5.3 Frequency Boundary State Machine ($1 \leftrightarrow 2$)
 
 `UccHandler.java` evaluates value frequency transitions:
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ---
 
-## 3.4 Master Global Aggregation
+## 5.4 Master Global Aggregation
 
 $$\text{GlobalViolations}(A) = \sum_{p=0}^{P-1} \text{PartitionViolations}_p(A)$$
 
