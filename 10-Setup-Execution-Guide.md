@@ -1,6 +1,6 @@
 # 10. Setup, Reproduction & Execution Guide
 
-## 8.1 Prerequisites
+## 10.1 Prerequisites
 * **Java Development Kit:** JDK 21+
 * **Build Tool:** Apache Maven 3.9+
 * **Container Runtime:** Docker & Docker Compose
