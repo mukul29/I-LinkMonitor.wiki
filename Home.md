@@ -60,5 +60,5 @@ flowchart TD
 * **$O(1)$ Partition-Local Algorithms:**
   * **UCC:** Tracks duplicate value frequency boundary transitions ($1 \leftrightarrow 2$) per column.
   * **FD:** Implements a 3-tiered key space tracking pair counts, distinct RHS counts, and violating LHS counts per partition.
-  * **IND:** Computes exact partition-local distinct source counts vs. target-shared counts ($\text{distinct}(A) = \text{shared}(A, B)$).
+  * **IND:** Computes exact partition-local distinct source counts vs. target-shared counts: $`\text{distinct}(A) = \text{shared}(A, B)`$..
 * **Incremental Master Engine:** Evaluates global validity by summing compact partition summaries without storing raw record values.
