@@ -1,6 +1,6 @@
 # 2. System Architecture & Streaming Pipeline
 
-## 2.1 Technology Stack & Component Responsibilities
+## 3.1 Technology Stack & Component Responsibilities
 
 | Module Name | Core Technologies | Primary Function |
 | :--- | :--- | :--- |
@@ -12,7 +12,7 @@
 
 ---
 
-## 2.2 Streaming Protocol Definitions
+## 3.2 Streaming Protocol Definitions
 
 ### `InvertedIndexDelta` Payload (Topic: `debezium.ucc_ind`)
 Optimized for UCC and IND discovery. Packages column frequency changes by value:
@@ -44,7 +44,7 @@ message FdRecord {
 
 ---
 
-## 2.3 Storage & Communication Architecture
+## 3.3 Storage & Communication Architecture
 
 ```mermaid
 flowchart TD
