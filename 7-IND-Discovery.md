@@ -1,6 +1,6 @@
-# 5. Unary Inclusion Dependency (IND) Engine
+# 7. Unary Inclusion Dependency (IND) Engine
 
-## 5.1 Dual-Counter Partition Principle
+## 7.1 Dual-Counter Partition Principle
 
 Rather than broadcasting missing values across workers, `IndHandler.java` tracks two partition-local metrics:
 * $\text{distinct}_p(A)$: Distinct values in source column $A$ on partition $p$.
@@ -14,7 +14,7 @@ $$A \subseteq B \text{ is Valid} \iff \text{GlobalDistinct}(A) = \text{GlobalSha
 
 ---
 
-## 5.2 RocksDB Layout & Worked Example
+## 7.2 RocksDB Layout & Worked Example
 
 Attribute presence per distinct value is stored in a packed array:
 
