@@ -18,7 +18,11 @@ $$A \subseteq B \text{ is Valid} \iff \text{GlobalDistinct}(A) = \text{GlobalSha
 
 Attribute presence per distinct value is stored in a packed array:
 
-$$\text{Key: } [\text{MEMBERSHIP\_PREFIX}] : [\text{value}] \longrightarrow \text{Array of Attribute IDs } [(f_1, c_1), (f_2, c_2), \dots]$$
+```text
+Key:
+  [MEMBERSHIP_PREFIX] : [value]
+      -> Array of Attribute IDs [(fileId_1, columnId_1), (fileId_2, columnId_2), ...]
+```
 
 ### Worked Partition Calculation
 

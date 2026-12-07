@@ -27,24 +27,11 @@ The system was evaluated using a **14-partition worker architecture** (`worker-0
 The workload was distributed across 14 dedicated Kafka consumer partition workers. Each worker maintained its own embedded RocksDB instance and processed records independently.
 
 ```mermaid
-barChart
-    title Total Records Processed Per Worker Partition (Total: 10.21M)
-    x-axis Worker ID
-    y-axis Processed Records
-    "worker-0" : 715288
-    "worker-1" : 714395
-    "worker-2" : 734144
-    "worker-3" : 751871
-    "worker-4" : 723951
-    "worker-5" : 685266
-    "worker-6" : 693820
-    "worker-7" : 739207
-    "worker-8" : 738145
-    "worker-9" : 744412
-    "worker-10" : 729081
-    "worker-11" : 733478
-    "worker-12" : 770111
-    "worker-13" : 735939
+xychart-beta
+    title "Total Records Processed Per Worker Partition (Total: 10.21M)"
+    x-axis ["worker-0", "worker-1", "worker-2", "worker-3", "worker-4", "worker-5", "worker-6", "worker-7", "worker-8", "worker-9", "worker-10", "worker-11", "worker-12", "worker-13"]
+    y-axis "Processed Records" 0 --> 800000
+    bar [715288, 714395, 734144, 751871, 723951, 685266, 693820, 739207, 738145, 744412, 729081, 733478, 770111, 735939]
 ```
 
 ### Worker Performance Metrics Table
