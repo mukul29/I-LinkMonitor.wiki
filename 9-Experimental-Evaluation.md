@@ -58,7 +58,7 @@ xychart-beta
 
 ## 9.4 In-Depth Performance Analysis
 
-### 1. Dual-Audience Analysis
+### 1. Analysis/Explanation
 
 
 > **Think of 14 toll booths on a busy highway.** Instead of 10 million cars waiting in one line, Kafka splits the cars evenly across 14 lanes. Every lane handles about 700,000 cars at roughly 10,000 cars per second. Because no single lane gets jammed, the entire 10-million-car workload finishes in under 20 seconds!
