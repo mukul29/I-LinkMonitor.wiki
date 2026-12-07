@@ -14,7 +14,7 @@ Traditional dependency profiling algorithms (such as TANE, FastFD, and SPIDER) e
 1. **Partition-local exact state counting** using embedded RocksDB key-value stores inside Kafka consumer workers.
 2. **Global threshold evaluation** via a lightweight gRPC Master node that aggregates partition violation and sharing totals.
 
-This stateful streaming model evaluates dependency updates in **constant time ($O(1)$)** per record transition.
+This stateful streaming model evaluates dependency updates in **constant time (O(1))** per record transition.
 
 ---
 
