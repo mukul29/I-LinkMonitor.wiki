@@ -1,4 +1,4 @@
-# 2. System Architecture & Streaming Pipeline
+# 3. System Architecture & Streaming Pipeline
 
 ## 3.1 Technology Stack & Component Responsibilities
 
