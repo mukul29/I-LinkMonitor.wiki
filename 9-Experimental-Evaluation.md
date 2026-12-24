@@ -149,3 +149,7 @@ xychart-beta
    * **Active Processing Phase (`19.18 s` in 14-worker run / `29.5 s – 651.2 s` at 16T on `TPCH-inserts`):** High-speed ingestion where all workers process incoming batch deltas and update RocksDB frequencies.
    * **Stream Drain & Aggregation Phase (`80.2 s` in 14-worker run):** Catch-up window where final partition summaries are streamed over gRPC to the Master node.
    * **Graceful Shutdown Phase (`86.6 s` in 14-worker run / `--stopWhenCaughtUp` window):** Worker flush, RocksDB checkpointing, and safe process exit.
+
+---
+
+**Related Pages:** [[10. Setup, Execution & Replay Guide|10-Setup-Execution-Guide]] · [[12. Conclusion & Future Work|12-Conclusion-and-Future-Work]]

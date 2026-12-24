@@ -33,7 +33,7 @@ flowchart TD
 
 ## 4.2 CSV Processing and Workload Generation
 
-The workload generator recursively discovers CSV files in the configured input directory. It supports semicolon-separated CSV files, UTF-8 encoding, quoted fields and nested directories.
+The workload generator recursively discovers CSV files in the configured input directory. It supports semicolon-separated CSV files (`;`), UTF-8 encoding, double-quoted output (`QuoteMode.ALL`), and nested directories.
 
 Each input file produces a corresponding workload file, preserving the original directory structure.
 
@@ -41,7 +41,7 @@ Each input file produces a corresponding workload file, preserving the original 
 
 The generator supports both CSV formats:
 
-**With headers:** Original column names are preserved, and an additional `op` column is added.
+**With headers:** Original column names are preserved, and a leading `"op"` column is prepended (`"op";"Col1";"Col2";...`).
 
 Example input:
 
@@ -51,12 +51,12 @@ id;country;city
 2;US;Paris
 ```
 
-Generated workload:
+Generated workload (`QuoteMode.ALL`):
 
 ```csv
-op;id;country;city
-i;1;UK;London
-i;2;US;Paris
+"op";"id";"country";"city"
+"i";"1";"UK";"London"
+"i";"2";"US";"Paris"
 ```
 
 **Without headers:** When `--hasHeader false` is specified, the first record is treated as data. Synthetic column names are generated using the convention `Attr_1`, `Attr_2`, and so on.
@@ -77,10 +77,10 @@ A deletion contains the complete original row values rather than only a row iden
 For example:
 
 ```csv
-op;id;country;city
-i;1;UK;London
-i;2;US;Paris
-d;1;UK;London
+"op";"id";"country";"city"
+"i";"1";"UK";"London"
+"i";"2";"US";"Paris"
+"d";"1";"UK";"London"
 ```
 
 After replaying these operations, the logical dataset contains only the second row.
@@ -109,33 +109,33 @@ For every source record, the generator:
 
 The scheduling calculations are:
 
-\[
+$$
 room = totalRows - currentLine
-\]
+$$
 
 A deletion is scheduled only when:
 
-\[
+$$
 room > 0
-\]
+$$
 
 and the random probability check succeeds:
 
-\[
+$$
 random.nextDouble() < deleteRate
-\]
+$$
 
 The deletion gap is:
 
-\[
-gap = 1 + random.nextInt(\min(maxGap,room))
-\]
+$$
+gap = 1 + random.nextInt(\min(maxGap, room))
+$$
 
 The deletion is scheduled for:
 
-\[
+$$
 deleteDue = currentLine + gap
-\]
+$$
 
 The gap is always positive, ensuring that a deletion occurs strictly after its corresponding insertion. It is also restricted to the remaining records, so deletions cannot be scheduled beyond the end of the file.
 
@@ -180,17 +180,17 @@ The generator reports the number of source rows, insertions, deletions, total op
 
 ## 4.3 Transformation of Workload Operations into CDC Messages
 
-The generated workload contains an `op` column that identifies whether a row is being inserted or deleted. The Kafka Producer reads this column and converts it into a signed change.
+The generated workload contains an `op` column that identifies whether a row is being inserted (`"i"`) or deleted (`"d"`). When the Producer's `TableStream` reads the workload, it strips `op` (so `op` is never profiled as a data column) and converts `"i" → +1` / `"d" → -1` (for `InvertedIndexDelta`) or `is_delete = false / true` (for `FdRecord`).
 
-The operation is represented as:
+The signed operation delta is represented as:
 
-\[
+$$
 \Delta =
 \begin{cases}
-+1 & \text{Insertion}\\
--1 & \text{Deletion}
++1 & \text{Insertion (op = "i")}\\
+-1 & \text{Deletion (op = "d")}
 \end{cases}
-\]
+$$
 
 The `op` column is transport metadata and is excluded from the dataset attributes registered in the Master.
 
@@ -378,3 +378,10 @@ The Kafka Producer transforms these operations into two specialized CDC represen
 Kafka key-based partitioning ensures that equal values and identical FD LHS contexts are consistently routed to the same partition. The consumer workers then use these events to update their local dependency state, which is subsequently aggregated by the Master.
 
 This workload-based CDC approach enables I-LinkMonitor to evaluate changing datasets incrementally without repeatedly processing complete dataset snapshots.
+
+## 4.6 Implementation References
+
+* **Workload Generator:** [`WorkloadGenerator#generate`](https://github.com/mukul29/I-LinkMonitor/blob/HEAD/src/modules/workload-generator/src/main/java/com/linkmonitor/workload/WorkloadGenerator.java#L92-L162)
+* **Producer Workload Reader:** [`TableStream`](https://github.com/mukul29/I-LinkMonitor/blob/HEAD/src/modules/kafka-producer/src/main/java/com/linkmonitor/kafka/producer/TableStream.java#L53-L92)
+* **Producer Batching & CDC Emission:** [`Producer#flushBatch`](https://github.com/mukul29/I-LinkMonitor/blob/HEAD/src/modules/kafka-producer/src/main/java/com/linkmonitor/kafka/producer/Producer.java#L43-L136) · [`Producer#emitFdEvents`](https://github.com/mukul29/I-LinkMonitor/blob/HEAD/src/modules/kafka-producer/src/main/java/com/linkmonitor/kafka/producer/Producer.java#L93-L136)
+* **Protobuf Message Definitions:** [`link_event.proto`](https://github.com/mukul29/I-LinkMonitor/blob/HEAD/src/modules/kafka-producer/src/main/protobuf/link_event.proto#L22-L35)
