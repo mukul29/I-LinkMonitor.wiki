@@ -2,7 +2,7 @@
 
 > **Real-time Big Data Profiling:** Incremental, partition-coherent discovery of **Unary UCCs**, **Unary INDs**, and **Unary FDs** over streaming inserts and deletes.
 
-**Authors:** Mukul Joshi, Nihal Satish, Yash Gupta, Sayyam Sancheti  
+**Authors:** Mukul Joshi, Nihal Satish, Sayyam Sancheti, Yash Gupta  
 **Institution:** Department of Mathematics and Computer Science, Philipps-Universität Marburg  
 **Supervisor:** Prof. Dr. Thorsten Papenbrock  
 
